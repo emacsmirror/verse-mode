@@ -136,9 +136,9 @@
           (or "class" "struct" "module" "enum")) 1 font-lock-type-face)
     (,(rx "using" (+ space) "{" (+ space) (group (+ (any ?/ ?_ ?. word))) (+ space) "}")
      1 font-lock-constant-face)
-    (,(rx "\"" (* (or (not (any ?\\ ?\")) (seq ?\\ any)))
+    (,(rx "\"" (* (or (not (any ?\\ ?\")) (seq ?\\ nonl)))
           "{" (group (* (not (any ?}))))  "}"
-          (* (or (not (any ?\\ ?\")) (seq ?\\ any))) "\"") 1 font-lock-variable-name-face)
+          (* (or (not (any ?\\ ?\")) (seq ?\\ nonl))) "\"") 1 font-lock-variable-name-face)
     (,(rx (or line-start (not (any word ?_)))
           (group (+ digit) (? "." (+ digit)))
           (or line-end (not (any word ?_)))) 1 font-lock-constant-face)
